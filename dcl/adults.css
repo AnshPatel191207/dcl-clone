@@ -1,0 +1,414 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-around;
+    padding: 2px 50px;
+    font-size: 14px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.topbar2 {
+    display: flex;
+    justify-content: space-evenly;
+    padding: 2px 150px;
+    font-size: 14px;
+    background: #fff;
+    border-bottom: 1px solid black;
+    position: relative;
+    z-index: 1000;
+}
+
+/* ===== Dropdown Styling for Topbar2 ===== */
+.topbar2 .menu {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    position: relative;
+}
+
+.topbar2 .menu li {
+    position: relative;
+}
+
+.topbar2 .menu a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+/* --- Underline Hover Animation --- */
+.topbar2 .menu>li>a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #00aecd;
+    transition: width 0.3s ease;
+}
+
+.topbar2 .menu>li>a:hover::after {
+    width: 100%;
+}
+
+.topbar2 .menu>li>a:hover {
+    color: #00aecd;
+}
+
+/* --- Dropdown Menu --- */
+.topbar2 .menu .dropdown {
+    display: none;
+    position: absolute;
+    top: 30px;
+    left: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    min-width: 180px;
+    list-style: none;
+    padding: 10px 0;
+    z-index: 99;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.topbar2 .menu li .dropdown {
+    top: 120%;
+}
+
+/* --- Dropdown Items --- */
+.topbar2 .menu .dropdown li {
+    padding: 6px 20px;
+}
+
+.topbar2 .menu .dropdown li a {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.topbar2 .menu .dropdown li a:hover {
+    color: #00aecd;
+}
+
+/* --- Hover to Show Dropdown --- */
+.topbar2 .menu li:hover>.dropdown {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.topbar a {
+    color: #333;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+.topbar input[type="search"] {
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 1px 250px;
+    background: #fff;
+    /* position: fixed; */
+}
+
+.logo-area img {
+    height: 30px;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+
+.btn-view {
+    background: #00aecd;
+    color: #fff;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* --- Underline Hover Animation --- */
+.menu>li>a {
+    position: relative;
+    text-decoration: none;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+}
+
+.menu>li>a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #00aecd;
+    transition: width 0.3s ease;
+}
+
+.menu>li>a:hover::after {
+    width: 100%;
+}
+
+.menu>li>a:hover {
+    color: #00aecd;
+}
+
+/* sticky main-nav */
+.main-nav {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* content */
+
+.card-section {
+    position: relative;
+    padding: 0 40px;
+}
+
+.card-container {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    flex: 0 0 auto;
+    max-width: 220px;
+    background: #fff;
+    color: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img {
+    width: 220px;
+    height: 193px;
+    display: block;
+    clip-path: ellipse(95% 73% at 50% 27%);
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content h3 {
+    margin: 0 0 10px;
+}
+
+.card-content p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* footer */
+
+footer {
+    background-color: #fff;
+    padding: 40px 80px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-column {
+    flex: 1 1 200px;
+    min-width: 200px;
+}
+
+.footer-column h3 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: #00296b;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin: 6px 0;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.75rem;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #0077cc;
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 20px;
+        width: 100%;
+    }
+}
+
+
+/* social footer */
+
+.social-footer {
+    width: 1000px;
+    margin: 40px auto;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.social-top {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-bottom: 30px;
+}
+
+.social-column h3 {
+    font-size: 0.95rem;
+    color: #00296b;
+    margin-bottom: 10px;
+}
+
+.icons a {
+    display: inline-block;
+    margin: 0 6px;
+    font-size: 1.2rem;
+}
+
+.related-sites {
+    background-color: #f0f8ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.related-sites h3 {
+    text-align: left;
+    color: #00296b;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.site-links {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    text-align: left;
+}
+
+.site-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-links ul li {
+    margin: 5px 0;
+}
+
+.site-links ul li a {
+    text-decoration: none;
+    color: #003366;
+    font-size: 0.8rem;
+}
+
+.site-links ul li a:hover {
+    color: #0077cc;
+}
+
+.legal-footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #444;
+}
+
+.legal-footer .links {
+    margin-bottom: 10px;
+}
+
+.legal-footer .links a {
+    color: #00296b;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.75rem;
+}
+
+.legal-footer .links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+
+    .social-footer,
+    .related-sites {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .social-top {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .site-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.icons img {
+    width: 28px;
+    height: 28px;
+    margin: 0 6px;
+    vertical-align: middle;
+    filter: brightness(0) saturate(100%) invert(20%) sepia(88%) saturate(600%) hue-rotate(193deg) brightness(90%) contrast(90%);
+    transition: all 0.3s ease;
+}
+
+.icons img:hover {
+    filter: brightness(0) saturate(100%) invert(38%) sepia(97%) saturate(1963%) hue-rotate(189deg) brightness(95%) contrast(93%);
+    transform: scale(1.1);
+}
